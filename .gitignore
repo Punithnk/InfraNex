@@ -1,0 +1,50 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.coverage
+coverage/
+htmlcov/
+.venv/
+venv/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# JavaScript build dependencies
+node_modules/
+dist/
+dist-ssr/
+
+# Local data and runtime uploads
+*.sqlite3
+*.db
+infranex.db
+private_uploads/
+backend/private_uploads/
+uploads/
+*.log
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Infrastructure state/secrets
+.terraform/
+*.tfstate
+*.tfstate.*
+*.plan
+
+# Container/local overrides
+compose.override.yml
+compose.override.yaml
