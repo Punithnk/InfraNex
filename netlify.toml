@@ -1,0 +1,11 @@
+# The React (Vite) app lives in /frontend; build and publish it from there.
+[build]
+  base = "frontend"
+  command = "npm install --include=dev && npm run build"
+  publish = "dist"
+
+# Single-page app fallback so React Router routes (e.g. /projects) don't 404 on refresh or direct visits.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
