@@ -1,14 +1,28 @@
-﻿const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
+const API_URL = (import.meta.env.VITE_API_URL?.trim() || (import.meta.env.DEV ? 'http://127.0.0.1:8000' : '')).replace(/\/+$/, '')
 
 function authHeaders(headers = {}) {
   const token = localStorage.getItem('infranex_token')
   return token ? { ...headers, Authorization: `Bearer ${token}` } : headers
 }
 
+async function fetchApi(path, options) {
+  if (!API_URL) {
+    throw new Error('The API is not configured. Set VITE_API_URL in your Netlify environment variables to your deployed backend URL, then redeploy.')
+  }
+  try {
+    return await fetch(`${API_URL}${path}`, options)
+  } catch (error) {
+    if (error instanceof TypeError) {
+      throw new Error('Could not connect to the API. Check that VITE_API_URL points to your deployed backend and that its CORS_ORIGINS includes this site.')
+    }
+    throw error
+  }
+}
+
 async function request(path, options = {}) {
   const headers = authHeaders({ ...(options.headers || {}) })
   if (!(options.body instanceof FormData) && options.body) headers['Content-Type'] = 'application/json'
-  const response = await fetch(`${API_URL}${path}`, { ...options, headers })
+  const response = await fetchApi(path, { ...options, headers })
   if (!response.ok) {
     const detail = await response.json().catch(() => ({ detail: 'Request failed' }))
     throw new Error(detail.detail || 'Request failed')
@@ -18,7 +32,7 @@ async function request(path, options = {}) {
 }
 
 async function download(path) {
-  const response = await fetch(`${API_URL}${path}`, { headers: authHeaders() })
+  const response = await fetchApi(path, { headers: authHeaders() })
   if (!response.ok) {
     const detail = await response.json().catch(() => ({ detail: 'Download failed' }))
     throw new Error(detail.detail || 'Download failed')

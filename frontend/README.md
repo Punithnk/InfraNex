@@ -1,6 +1,6 @@
 ﻿# InfraNex frontend
 
-React/Vite frontend for the InfraNex API. Copy `.env.example` to `.env.local` for local configuration.
+React/Vite frontend for the InfraNex API.
 
 ## Commands
 
@@ -13,7 +13,7 @@ Currently, two official plugins are available:
 
 ## Local configuration
 
-Copy `.env.example` to `.env.local`. `VITE_API_URL` is embedded at build time and defaults to `http://127.0.0.1:8000` in source. Docker Compose builds it as `/api` so nginx can proxy same-origin API traffic.
+`VITE_API_URL` is embedded at build time. During local development it defaults to `http://127.0.0.1:8000`; in production it must be set to the public backend base URL. Docker Compose builds it as `/api` so nginx can proxy same-origin API traffic.
 
 ```powershell
 npm install
@@ -23,7 +23,7 @@ npm run build
 npm run preview
 ```
 
-For the complete stack, run `docker compose up --build` from the repository root and open http://localhost:8080.
+For the complete stack, run `docker compose up --build` from the repository root and open http://localhost:8080. For Netlify setup, see the deployment instructions in the repository [README](../README.md#deploy-the-frontend-to-netlify).
 
 ## React Compiler
 

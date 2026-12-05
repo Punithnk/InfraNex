@@ -33,6 +33,18 @@ docker compose run --rm api alembic current
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) for HTTPS/TLS, backups, migration, and smoke procedures, and [PILOT_CHECKLIST.md](PILOT_CHECKLIST.md) for rollout gates.
 
+## Deploy the frontend to Netlify
+
+Netlify hosts the React frontend; the FastAPI backend and its database must be deployed separately to a public Python/ASGI host. The repository's [netlify.toml](netlify.toml) configures the `frontend` build and SPA routing.
+
+1. Deploy the backend and database, apply its Alembic migrations, and confirm `https://YOUR-API-HOST/health` returns a healthy response.
+2. In Netlify, import this GitHub repository. The build settings are read from `netlify.toml`.
+3. In the Netlify site's environment variables, set `VITE_API_URL` to the backend's public base URL, for example `https://api.example.com` (no trailing slash or `/api` suffix).
+4. On the backend, set `CORS_ORIGINS` to the exact Netlify site origin, such as `https://your-site.netlify.app` (and your custom domain if used). Also configure production database, `JWT_SECRET_KEY`, `APP_ENV=production`, and `AUTO_CREATE_SCHEMA=false` as described in [DEPLOYMENT.md](DEPLOYMENT.md).
+5. Trigger a new Netlify deploy after setting `VITE_API_URL`; Vite embeds it at build time. Confirm the login request reaches `https://YOUR-API-HOST/auth/login`.
+
+Do not set the production API URL to `localhost` or `127.0.0.1`: those addresses refer to each visitor's device. The backend must allow the deployed frontend origin through CORS.
+
 Run backend tests:
 
 ```powershell
